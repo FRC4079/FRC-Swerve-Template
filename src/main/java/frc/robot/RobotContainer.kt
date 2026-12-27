@@ -27,7 +27,7 @@ class RobotContainer {
 
     var networkChooser: LoggedDashboardChooser<Command?> = LoggedDashboardChooser("AutoChooser")
 
-    /** The container for the robot. Contains subsystems, OI devices, and commands.  */
+    // The container for the robot. Contains subsystems, OI devices, and commands.
     init {
         CommandScheduler.getInstance().registerSubsystem(
             Swerve,

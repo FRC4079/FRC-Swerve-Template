@@ -152,15 +152,20 @@ object PhotonVision : SubsystemBase() {
     /**
      * Gets the estimated global pose of the robot using the best available camera.
      *
-     * @param prevEstimatedRobotPose The previous estimated pose of the robot
+     * @param prevEstimatedRobotPose Unused; retained for API compatibility (previously passed to
+     * deprecated `setReferencePose`, which is ignored by multi-tag coprocessor and lowest-ambiguity
+     * estimation).
      * @return The estimated robot pose, or null if no pose could be estimated
      */
     fun getEstimatedGlobalPose(prevEstimatedRobotPose: Pose2d?): EstimatedRobotPose? {
-        if (bestCamera == null) return null
+        val camera = bestCamera ?: return null
+        val result = currentResult ?: return null
 
-        val estimator = bestCamera!!.poseEstimator
-        estimator.setReferencePose(prevEstimatedRobotPose)
-        return if (currentResult != null) estimator.update(currentResult).orElse(null) else null
+        val estimator = camera.poseEstimator
+        return estimator
+            .estimateCoprocMultiTagPose(result)
+            .or { estimator.estimateLowestAmbiguityPose(result) }
+            .orElse(null)
     }
 
     /**
