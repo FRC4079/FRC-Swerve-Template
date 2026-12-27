@@ -1,6 +1,6 @@
 [versions]
 dokka = "2.3.1"
-spotless = "8.1.0"
+spotless = "8.12.0"
 gradleRIO = "2026.2.1"
 junit = "6.0.2"
 malefix = "2.5.0"
